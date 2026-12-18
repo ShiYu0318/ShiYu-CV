@@ -18,8 +18,13 @@
 \usepackage{pgfpages}
 \usepackage[colorlinks=true, urlcolor=white, linkcolor=white]{hyperref}
 
-\setmainfont{Fira Sans}
-\setCJKsansfont{Noto Sans CJK TC}
+% Fonts: use installed system fonts when present, otherwise fall back to the
+% Fira files bundled with TeX Live and to PingFang TC (macOS) for CJK.
+\IfFontExistsTF{Fira Sans}{\setmainfont{Fira Sans}}{%
+    \setmainfont{FiraSans}[Extension=.otf, UprightFont=*-Regular, BoldFont=*-SemiBold,
+        ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic]}
+\IfFontExistsTF{Noto Sans CJK TC}{\setCJKsansfont{Noto Sans CJK TC}}{%
+    \setCJKsansfont{PingFang TC}[BoldFont={PingFang TC Semibold}]}
 
 \definecolor{cvblue}{HTML}{1F3864}
 
